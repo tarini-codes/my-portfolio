@@ -10,7 +10,7 @@
 
 <nav class="navbar">
     <div class="nav-inner">
-        <a href="#top" class="nav-brand">tarini<span>.dev</span></a>
+        <a href="#top" class="nav-brand">Tarini <span>Yadav</span></a>
         <div class="nav-links">
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
@@ -136,47 +136,47 @@
                 <article class="project-card">
                     <div class="project-header">
                         <div>
-                            <h3>Spring Boot Login Demo: Secure Authentication System</h3>
-                            <span class="project-meta">JWT Authentication, RBAC &amp; Brute-Force Protection · Sep 2026 – Oct 2026</span>
+                            <h3>Spring Boot JWT RBAC API</h3>
+                            <span class="project-meta">JWT Authentication, RBAC &amp; Brute-Force Protection · Sep 2026 – Nov 2026</span>
                         </div>
                         <div class="project-actions">
-                            <a href="https://spring-boot-login-demo.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
-                            <a href="https://spring-boot-login-demo.onrender.com/swagger-ui/index.html" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Swagger API Docs</a>
-                            <a href="https://github.com/tarini-codes/spring-boot-login-demo" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
+                            <a href="https://spring-boot-login-demo.onrender.com/swagger-ui/index.html" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo (Swagger UI)</a>
+                            <a href="https://github.com/tarini-codes/spring-boot-jwt-rbac-api" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
                         </div>
                     </div>
 
                     <p class="project-desc">
-                        <b>Overview:</b> A secure REST API built with Spring Boot featuring JWT-based stateless authentication, role-based access control, and brute-force protection. It started as a basic login/register demo and was extended step by step into a security-focused API, deployed live on Render.
+                        <b>Overview:</b> A secure REST API built with Spring Boot 4 and Java 21 featuring JWT-based stateless authentication, role-based access control, input validation and brute-force protection. It started as a basic login/register demo and was extended step by step into a security-focused API, deployed live on Render.
                     </p>
 
                     <h4>Key Features</h4>
                     <ul class="feature-list">
                         <li><b>Password security:</b> BCrypt hashing; passwords are never stored or logged in plain text.</li>
-                        <li><b>Spring Security:</b> Endpoint-level access control with a custom <code>SecurityFilterChain</code>.</li>
-                        <li><b>JWT authentication:</b> Stateless signed tokens issued on login, with no server-side sessions.</li>
-                        <li><b>Role-based authorization:</b> <code>USER</code> and <code>ADMIN</code> roles; roles are always assigned server-side, never by the client.</li>
-                        <li><b>Input validation:</b> <code>@Valid</code>, <code>@NotBlank</code>, and <code>@Size</code> with clean, structured error responses.</li>
-                        <li><b>Centralized exception handling:</b> A global <code>@RestControllerAdvice</code> so no stack traces reach the client.</li>
+                        <li><b>Spring Security:</b> Endpoint-level access control with a custom <code>SecurityFilterChain</code> and a <code>JwtFilter</code>.</li>
+                        <li><b>JWT authentication:</b> Stateless signed tokens (valid for 1 hour) issued on login, with no server-side sessions.</li>
+                        <li><b>Role-based authorization:</b> <code>USER</code> and <code>ADMIN</code> roles; the role is always assigned by the server, so a user can never make themselves an admin.</li>
+                        <li><b>No username enumeration:</b> A wrong username and a wrong password return the same <code>401</code> message, so attackers cannot find out which usernames exist.</li>
+                        <li><b>Input validation:</b> Username 3-20 characters, password 8-72 characters, with clear error messages.</li>
+                        <li><b>Centralized exception handling:</b> A global <code>@RestControllerAdvice</code> returns consistent JSON errors and never exposes stack traces.</li>
                         <li><b>Brute-force protection:</b> Account locks for 5 minutes after 5 failed login attempts.</li>
                         <li><b>Externalized secrets:</b> Database credentials and the JWT secret come from environment variables.</li>
-                        <li><b>Interactive API docs</b> with OpenAPI / Swagger UI.</li>
+                        <li><b>Interactive API docs</b> with OpenAPI / Swagger UI and an Authorize button for JWT.</li>
                     </ul>
 
                     <h4>API Endpoints</h4>
                     <table>
-                        <tr><th>Method</th><th>Endpoint</th><th>Access</th></tr>
-                        <tr><td>POST</td><td>/api/register</td><td>Public</td></tr>
-                        <tr><td>POST</td><td>/api/login</td><td>Public (returns JWT)</td></tr>
-                        <tr><td>GET</td><td>/api/profile</td><td>Authenticated</td></tr>
-                        <tr><td>GET</td><td>/api/admin/dashboard</td><td>ADMIN only</td></tr>
+                        <tr><th>Method</th><th>Endpoint</th><th>Access</th><th>Responses</th></tr>
+                        <tr><td>POST</td><td>/api/register</td><td>Public</td><td>201, 400, 409</td></tr>
+                        <tr><td>POST</td><td>/api/login</td><td>Public (returns JWT)</td><td>200, 400, 401, 423</td></tr>
+                        <tr><td>GET</td><td>/api/profile</td><td>Authenticated</td><td>200, 401</td></tr>
+                        <tr><td>GET</td><td>/api/admin/dashboard</td><td>ADMIN only</td><td>200, 401, 403</td></tr>
                     </table>
 
                     <h4>Tech Stack</h4>
                     <table>
                         <tr><th>Layer</th><th>Technology</th></tr>
                         <tr><td>Language</td><td>Java 21</td></tr>
-                        <tr><td>Framework</td><td>Spring Boot</td></tr>
+                        <tr><td>Framework</td><td>Spring Boot 4</td></tr>
                         <tr><td>Security</td><td>Spring Security, JJWT</td></tr>
                         <tr><td>Persistence</td><td>Spring Data JPA + Hibernate</td></tr>
                         <tr><td>Database</td><td>PostgreSQL (Neon)</td></tr>
@@ -185,53 +185,65 @@
                         <tr><td>Build</td><td>Maven</td></tr>
                     </table>
 
-                    <p class="project-meta"><i>Hosted on a free tier, so the first load can take 1–2 minutes.</i></p>
+                    <h4>Known Limitations &amp; Next Steps</h4>
+                    <p class="project-desc">
+                        This is a learning project that I keep improving. Next on my list: automated tests, a persistent login lockout (it is in memory right now, so it resets when the server restarts), Flyway migrations, and refresh tokens with logout.
+                    </p>
+
+                    <p class="project-meta"><i>Hosted on a free tier, so the first load can take 1–2 minutes. The ADMIN role is set directly in the database for the demo, because registration always creates a USER.</i></p>
+
 
                     <div class="project-gallery">
                         <div class="img-container">
-                            <img src="swagger-ui-overview.png" alt="Swagger UI documentation for the authentication API" class="project-img" height="100">
-                            <p class="img-caption"><b>Caption: </b>API documentation: interactive Swagger UI generated from the codebase.</p>
+                            <img src="swagger-overview.png" alt="Swagger UI documentation for the authentication API" class="project-img" height="100">
+                            <p class="img-caption"><b>Caption: </b>API documentation: interactive Swagger UI with the JWT Authorize button.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="register-success-201.png" alt="Successful registration returning 201 Created" class="project-img" height="100">
+                            <img src="register-success.png" alt="Successful registration returning 201 Created" class="project-img" height="100">
                             <p class="img-caption"><b>Caption: </b>Registration: a new user is created successfully (201 Created).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="register-duplicate-409.png" alt="Registration with an existing username returning 409 Conflict" class="project-img" height="100">
+                            <img src="register-duplicate.png" alt="Registration with an existing username returning 409 Conflict" class="project-img" height="100">
                             <p class="img-caption"><b>Caption: </b>Duplicate username: registration is rejected with 409 Conflict.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-success-200.png" alt="Successful login returning a JWT token" class="project-img" height="100">
+                            <img src="register-validation.png" alt="Registration with a short password returning 400 Bad Request" class="project-img" height="100">
+                            <p class="img-caption"><b>Caption: </b>Validation: a password that is too short is rejected with 400 Bad Request.</p>
+                        </div>
+
+                        <div class="img-container">
+                            <img src="login-success.png" alt="Successful login returning a JWT token" class="project-img" height="100">
                             <p class="img-caption"><b>Caption: </b>Login: valid credentials return a signed JWT (200 OK).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-wrong-password-401.png" alt="Login with wrong password returning 401 Unauthorized" class="project-img" height="100">
-                            <p class="img-caption"><b>Caption: </b>Wrong password: login fails with 401 Unauthorized.</p>
+                            <img src="login-invalid.png" alt="Login with invalid username or password returning 401 Unauthorized" class="project-img" height="100">
+                            <p class="img-caption"><b>Caption: </b>No username enumeration: a wrong username and a wrong password give the same 401 message.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-user-not-found-404.png" alt="Login with unknown user returning 404 Not Found" class="project-img" height="100">
-                            <p class="img-caption"><b>Caption: </b>Unknown user: login fails with 404 Not Found.</p>
-                        </div>
-
-                        <div class="img-container">
-                            <img src="login-locked-423.png" alt="Account locked after 5 failed login attempts returning 423 Locked" class="project-img" height="100">
+                            <img src="login-locked.png" alt="Account locked after 5 failed login attempts returning 423 Locked" class="project-img" height="100">
                             <p class="img-caption"><b>Caption: </b>Brute-force protection: the account is locked after 5 failed attempts (423 Locked).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="profile-unauthorized-401.png" alt="Accessing the profile endpoint without a token returning 401 Unauthorized" class="project-img" height="100">
-                            <p class="img-caption"><b>Caption: </b>Protected route: accessing the profile endpoint without a token returns 401 Unauthorized.</p>
+                            <img src="profile-unauthorized.png" alt="Accessing the profile endpoint without a token returning 401 Unauthorized" class="project-img" height="100">
+                            <p class="img-caption"><b>Caption: </b>Protected route: the profile endpoint without a token returns 401 Unauthorized.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="admin-dashboard-access.png" alt="Admin dashboard accessed with a valid ADMIN token returning 200 OK" class="project-img" height="100">
-                            <p class="img-caption"><b>Caption: </b>Role-based access: the admin dashboard opens with a valid ADMIN token (200 OK).</p>
+                            <img src="profile-success.png" alt="Profile endpoint with a valid token returning 200 OK" class="project-img" height="100">
+                            <p class="img-caption"><b>Caption: </b>Protected route: a valid token gives access to the profile (200 OK).</p>
                         </div>
+
+                        <div class="img-container">
+                            <img src="admin-forbidden.png" alt="Admin dashboard with a normal USER token returning 403 Forbidden" class="project-img" height="100">
+                            <p class="img-caption"><b>Caption: </b>RBAC: a normal USER token is rejected by the admin dashboard (403 Forbidden).</p>
+                        </div>
+
                     </div>
                 </article>
 
@@ -407,6 +419,7 @@
                     Built an automated VAPT security agent (Python / Gemini API) and earned a Certificate of Participation in Baby's First Website Hackathon (organised by haX baby, ID: 40f95bbf-bbb4-4b4e-b31f-12ae707ce8ab).
                 </div>
             </div>
+
         </section>
     </main>
 
