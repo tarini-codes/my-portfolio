@@ -14,7 +14,6 @@
     --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08);
 }
 
-:root[data-theme="dark"],
 body.dark-mode {
     --bg-page: #0b1120;
     --bg-surface: #111827;
@@ -140,7 +139,6 @@ section {
 .section-title {
     font-size: 1.45rem;
     font-weight: 700;
-    text-align: left;
     margin-bottom: 1.25rem;
     display: flex;
     align-items: center;
@@ -166,6 +164,13 @@ header.hero {
     padding: 2.25rem;
     box-shadow: var(--shadow-sm);
     margin-bottom: 3.25rem;
+}
+
+.hero-banner {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 8px;
 }
 
 .hero h1 {
@@ -309,13 +314,14 @@ header.hero {
     color: var(--text-secondary);
 }
 
-.project-card a,
-.project-card a:visited {
+/* Plain text links inside project cards (buttons are excluded on purpose) */
+.project-card a:not(.btn),
+.project-card a:not(.btn):visited {
     color: var(--accent);
     font-weight: 600;
 }
 
-.project-card a:hover {
+.project-card a:not(.btn):hover {
     color: var(--accent-hover);
 }
 
@@ -348,8 +354,7 @@ header.hero {
     font-weight: 600;
 }
 
-.skill-tag,
-.skill-pill {
+.skill-tag {
     background-color: var(--bg-subtle);
     color: var(--text-primary);
     border: 1px solid var(--border-subtle);
@@ -405,8 +410,7 @@ header.hero {
 }
 
 /* Tables */
-.project-card table,
-.api-table {
+.project-card table {
     width: 100%;
     border-collapse: collapse;
     margin: 0.85rem 0 1.25rem;
@@ -414,28 +418,16 @@ header.hero {
 }
 
 .project-card th,
-.project-card td,
-.api-table th,
-.api-table td {
+.project-card td {
     border: 1px solid var(--border-subtle);
     padding: 0.6rem 0.85rem;
     text-align: left;
 }
 
-.project-card th,
-.api-table th {
+.project-card th {
     background-color: var(--bg-subtle);
     color: var(--text-primary);
     font-weight: 600;
-}
-
-.method-badge {
-    background-color: var(--accent-tint);
-    color: var(--badge-text);
-    padding: 0.15rem 0.45rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 700;
 }
 
 /* Project Gallery */
@@ -446,8 +438,7 @@ header.hero {
     margin-top: 1rem;
 }
 
-.img-container,
-.img-card {
+.img-container {
     background-color: var(--bg-subtle);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
@@ -457,14 +448,12 @@ header.hero {
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.img-container:hover,
-.img-card:hover {
+.img-container:hover {
     transform: translateY(-2px);
     border-color: var(--accent);
 }
 
-.project-img,
-.img-card img {
+.project-img {
     width: 100%;
     height: 130px;
     object-fit: cover;
@@ -496,10 +485,12 @@ header.hero {
 
 .video-container p {
     color: var(--text-secondary);
+    margin-bottom: 1rem;
 }
 
 iframe {
     max-width: 100%;
+    border: 0;
     border-radius: 8px;
     box-shadow: var(--shadow-md);
 }
@@ -566,10 +557,26 @@ footer a:hover {
     text-decoration: underline;
 }
 
+.footer-actions {
+    justify-content: center;
+    margin-top: 0.75rem;
+}
+
+/* Small helpers (keep after the rules they override) */
+.no-margin {
+    margin-bottom: 0;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 768px) {
+    .nav-inner {
+        flex-wrap: wrap;
+    }
+
     .nav-links {
         gap: 0.85rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
     }
 
     .nav-links a {
@@ -584,8 +591,7 @@ footer a:hover {
         font-size: 1.75rem;
     }
 
-    .project-card,
-    .portfolio-section {
+    .project-card {
         padding: 1.25rem;
     }
 }

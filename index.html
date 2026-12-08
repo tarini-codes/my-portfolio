@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarini Yadav | Java Backend & Full Stack Developer</title>
+    <title>Tarini Yadav | Java Backend &amp; Full Stack Developer</title>
+    <meta name="description" content="Tarini Yadav - Java backend developer (Spring Boot, Spring Security, PostgreSQL). Live projects, source code and resume.">
+    <meta property="og:title" content="Tarini Yadav | Java Backend Developer">
+    <meta property="og:description" content="Secure Spring Boot REST APIs, live demos and source code.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tarini-codes.github.io/my-portfolio/">
+    <meta property="og:image" content="https://tarini-codes.github.io/my-portfolio/assets/images/hero-banner.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
 </head>
 <body>
 
@@ -29,7 +36,7 @@
             Open to Java Backend / Software Developer Roles
         </div>
 
-        <img src="image.png" alt="Tarini Yadav Banner" style="width:100%; max-width:900px; height:auto; border-radius:8px;">
+        <img src="assets/images/hero-banner.png" alt="Tarini Yadav Banner" class="hero-banner">
 
         <h1>Tarini Yadav</h1>
         <p class="hero-subtitle">Java, Spring Boot &amp; REST API Developer | Java Full Stack Intern</p>
@@ -51,15 +58,16 @@
             <h2 class="section-title">Featured &amp; Recent Projects</h2>
 
             <div class="projects-grid">
+
                 <!-- Project 1: SocialMediaPlanner -->
                 <article class="project-card">
                     <div class="project-header">
                         <div>
                             <h3>SocialMediaPlanner</h3>
-                            <span class="project-meta">Multi-User Post Scheduling &amp; Telegram Automation · Sep 2026 – Oct 2026</span>
+                            <span class="project-meta">Multi-User Post Scheduling &amp; Telegram Automation · Sep 2026 – Dec 2026</span>
                         </div>
                         <div class="project-actions">
-                            <a href="https://social-media-planner-6.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
+                            <a href="https://social-media-planner-6.onrender.com/login" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo</a>
                             <a href="https://github.com/tarini-codes/social-media-planner" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Repo</a>
                         </div>
                     </div>
@@ -83,6 +91,8 @@
                         <li><b>Centralized exception handling:</b> A global <code>@ControllerAdvice</code> shows a friendly error page instead of a stack trace.</li>
                         <li><b>Externalized secrets:</b> Database credentials and the bot token come from environment variables.</li>
                         <li><b>Platform filtering and pagination</b> on post history.</li>
+                        <li><b>Automated tests and CI:</b> Unit tests for ownership rules and the scheduler run on every push with GitHub Actions.</li>
+                        <li><b>Secret leak handled:</b> A leaked Telegram bot token was caught by GitHub secret scanning, then revoked and rotated.</li>
                     </ul>
 
                     <h4>Tech Stack</h4>
@@ -97,42 +107,43 @@
                         <tr><td>Integration</td><td>Telegram Bot API</td></tr>
                         <tr><td>Deployment</td><td>Render (Docker)</td></tr>
                         <tr><td>Build</td><td>Maven</td></tr>
+                        <tr><td>Testing &amp; CI</td><td>JUnit 5, Mockito, GitHub Actions</td></tr>
                     </table>
 
                     <div class="project-gallery">
                         <div class="img-container">
-                            <img src="register-page.png" alt="SocialMediaPlanner registration page" class="project-img" height="100">
+                            <img src="assets/images/register-page.png" alt="SocialMediaPlanner registration page" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Registration: every user creates their own account, with passwords stored using BCrypt hashing.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-page.png" alt="SocialMediaPlanner login page" class="project-img" height="100">
+                            <img src="assets/images/login-page.png" alt="SocialMediaPlanner login page" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Login: form-based authentication handled by Spring Security.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="schedule-post.png" alt="Schedule New Post form with Telegram platform, caption and date-time selected" class="project-img" height="100">
+                            <img src="assets/images/schedule-post.png" alt="Schedule New Post form with Telegram platform, caption and date-time selected" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Scheduling: choose a platform, write a caption and pick the exact date and time for automated posting.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="post-history.png" alt="Scheduled Posts History table showing a pending Telegram post with Publish, Edit and Delete actions" class="project-img" height="100">
+                            <img src="assets/images/post-history.png" alt="Scheduled Posts History table showing a pending Telegram post with Publish, Edit and Delete actions" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Post history: each post shows its status and can be published, edited or deleted by its owner.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="telegram-published.png" alt="Telegram message received from the scheduled auto-post" class="project-img" height="100">
+                            <img src="assets/images/telegram-published.png" alt="Telegram message received from the scheduled auto-post" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Live publishing: the background scheduler sent the post to Telegram automatically at the scheduled time.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="ownership-error.png" alt="Error page shown when a user tries to access a post they do not own" class="project-img" height="100">
+                            <img src="assets/images/ownership-error.png" alt="Error page shown when a user tries to access a post they do not own" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Ownership protection: accessing another user's post is blocked on the server and shows a friendly error page.</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- Project 2: Spring Boot Login Demo -->
+                <!-- Project 2: Spring Boot JWT RBAC API -->
                 <article class="project-card">
                     <div class="project-header">
                         <div>
@@ -183,67 +194,66 @@
                         <tr><td>API Docs</td><td>springdoc-openapi (Swagger UI)</td></tr>
                         <tr><td>Deployment</td><td>Render (Docker)</td></tr>
                         <tr><td>Build</td><td>Maven</td></tr>
+                        <tr><td>Testing &amp; CI</td><td>JUnit 5, Mockito, GitHub Actions</td></tr>
                     </table>
 
                     <h4>Known Limitations &amp; Next Steps</h4>
                     <p class="project-desc">
-                        This is a learning project that I keep improving. Next on my list: automated tests, a persistent login lockout (it is in memory right now, so it resets when the server restarts), Flyway migrations, and refresh tokens with logout.
+                        This is a learning project that I keep improving. Done: unit tests (JUnit 5 and Mockito) running in CI with GitHub Actions. Next: integration tests for the security rules, a persistent login lockout (it is in memory right now, so it resets when the server restarts), Flyway migrations, and refresh tokens with logout.
                     </p>
 
                     <p class="project-meta"><i>Hosted on a free tier, so the first load can take 1–2 minutes. The ADMIN role is set directly in the database for the demo, because registration always creates a USER.</i></p>
 
-
                     <div class="project-gallery">
                         <div class="img-container">
-                            <img src="swagger-overview.png" alt="Swagger UI documentation for the authentication API" class="project-img" height="100">
+                            <img src="assets/images/swagger-overview.png" alt="Swagger UI documentation for the authentication API" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>API documentation: interactive Swagger UI with the JWT Authorize button.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="register-success.png" alt="Successful registration returning 201 Created" class="project-img" height="100">
+                            <img src="assets/images/register-success.png" alt="Successful registration returning 201 Created" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Registration: a new user is created successfully (201 Created).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="register-duplicate.png" alt="Registration with an existing username returning 409 Conflict" class="project-img" height="100">
+                            <img src="assets/images/register-duplicate.png" alt="Registration with an existing username returning 409 Conflict" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Duplicate username: registration is rejected with 409 Conflict.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="register-validation.png" alt="Registration with a short password returning 400 Bad Request" class="project-img" height="100">
+                            <img src="assets/images/register-validation.png" alt="Registration with a short password returning 400 Bad Request" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Validation: a password that is too short is rejected with 400 Bad Request.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-success.png" alt="Successful login returning a JWT token" class="project-img" height="100">
+                            <img src="assets/images/login-success.png" alt="Successful login returning a JWT token" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Login: valid credentials return a signed JWT (200 OK).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-invalid.png" alt="Login with invalid username or password returning 401 Unauthorized" class="project-img" height="100">
+                            <img src="assets/images/login-invalid.png" alt="Login with invalid username or password returning 401 Unauthorized" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>No username enumeration: a wrong username and a wrong password give the same 401 message.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="login-locked.png" alt="Account locked after 5 failed login attempts returning 423 Locked" class="project-img" height="100">
+                            <img src="assets/images/login-locked.png" alt="Account locked after 5 failed login attempts returning 423 Locked" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Brute-force protection: the account is locked after 5 failed attempts (423 Locked).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="profile-unauthorized.png" alt="Accessing the profile endpoint without a token returning 401 Unauthorized" class="project-img" height="100">
+                            <img src="assets/images/profile-unauthorized.png" alt="Accessing the profile endpoint without a token returning 401 Unauthorized" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Protected route: the profile endpoint without a token returns 401 Unauthorized.</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="profile-success.png" alt="Profile endpoint with a valid token returning 200 OK" class="project-img" height="100">
+                            <img src="assets/images/profile-success.png" alt="Profile endpoint with a valid token returning 200 OK" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>Protected route: a valid token gives access to the profile (200 OK).</p>
                         </div>
 
                         <div class="img-container">
-                            <img src="admin-forbidden.png" alt="Admin dashboard with a normal USER token returning 403 Forbidden" class="project-img" height="100">
+                            <img src="assets/images/admin-forbidden.png" alt="Admin dashboard with a normal USER token returning 403 Forbidden" class="project-img" loading="lazy">
                             <p class="img-caption"><b>Caption: </b>RBAC: a normal USER token is rejected by the admin dashboard (403 Forbidden).</p>
                         </div>
-
                     </div>
                 </article>
 
@@ -255,13 +265,20 @@
                             <span class="project-meta">DataOps Innovation Hackathon · Nov 2026</span>
                         </div>
                         <div class="project-actions">
-                            <a href="https://github.com/tarini-codes/vapt_agent" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repo</a>
+                            <a href="https://github.com/tarini-codes/vapt-security-agent" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub Repo</a>
                         </div>
                     </div>
 
                     <p class="project-desc">
                         <b>Overview:</b> Built in Python using the Gemini API to plan scoped security assessments while deterministic Python code enforces target scope, requests human approval, runs Nmap and OWASP ZAP on a practice lab, and compiles a PDF report with an audit log grounded in real tool output rather than LLM-invented findings.
                     </p>
+
+                    <ul class="feature-list">
+                        <li><b>Scope enforced in code:</b> only allow-listed lab targets can be scanned, and every AI-proposed step is checked again.</li>
+                        <li><b>Human approval</b> before every tool run, with a full audit log.</li>
+                        <li><b>No LLM-invented findings:</b> the PDF report is built from real Nmap and ZAP output.</li>
+                        <li>Parts of the code were written with AI assistance.</li>
+                    </ul>
 
                     <div class="tech-tags">
                         <span class="tag">Python</span>
@@ -305,9 +322,9 @@
                 <p><i>Note: This video shows an earlier version of SocialMediaPlanner that I built in Eclipse, before I added user authentication, post ownership checks, live Telegram publishing and cloud deployment with Docker on Render. The current version is described above.</i></p>
                 <iframe width="560" height="315"
                         src="https://www.youtube.com/embed/tpqKYWhLyoo"
-                        title="YouTube video player"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        title="Earlier version of SocialMediaPlanner (video walkthrough)"
+                        loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                 </iframe>
             </div>
@@ -374,7 +391,7 @@
                     <span class="timeline-date">Nov 2026 – Present</span>
                 </div>
                 <div class="timeline-org">Tekloomy (OPC) Private Limited · Remote (AICTE Listed)</div>
-                <p class="project-desc" style="margin-bottom:0;">
+                <p class="project-desc no-margin">
                     Working through structured Java full-stack modules, quizzes, practical assignments, and a project to build full-stack and backend skills.
                 </p>
             </div>
@@ -390,7 +407,17 @@
 
         <!-- Certifications -->
         <section id="certifications">
-            <h2 class="section-title">Certifications</h2>
+            <h2 class="section-title">Certifications &amp; Achievements</h2>
+
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    <span class="timeline-title">Second Position, Coding Competition (Skills Excellence Award)</span>
+                    <span class="timeline-date">Nov 2026</span>
+                </div>
+                <div class="timeline-org">
+                    Anant College, Raigarh, Chhattisgarh · Secured 2nd rank among BCA 3rd year participants in the college-level Coding Competition 2025-26.
+                </div>
+            </div>
 
             <div class="timeline-card">
                 <div class="timeline-header">
@@ -412,21 +439,20 @@
 
             <div class="timeline-card">
                 <div class="timeline-header">
-                    <span class="timeline-title">DataOps Innovation Hackathon &amp; Baby's First Website Hackathon</span>
+                    <span class="timeline-title">DataOps Innovation Hackathon</span>
                     <span class="timeline-date">Nov 2026 · Unstop</span>
                 </div>
                 <div class="timeline-org">
-                    Built an automated VAPT security agent (Python / Gemini API) and earned a Certificate of Participation in Baby's First Website Hackathon (organised by haX baby, ID: 40f95bbf-bbb4-4b4e-b31f-12ae707ce8ab).
+                    Built an automated VAPT security agent (Python / Gemini API) with scope enforcement, human approval and PDF reporting.
                 </div>
             </div>
-
         </section>
     </main>
 
     <footer id="contact">
         <h3>Links</h3>
         <p>Email: tariniyadavtarini23@gmail.com</p>
-        <div class="cta-group" style="justify-content:center; margin-top:0.75rem;">
+        <div class="cta-group footer-actions">
             <a href="mailto:tariniyadavtarini23@gmail.com" class="btn btn-primary btn-sm">Send Email</a>
             <a href="https://www.linkedin.com/in/tarini-yadav/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">LinkedIn</a>
             <a href="https://github.com/tarini-codes" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
